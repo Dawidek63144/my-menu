@@ -1,20 +1,12 @@
-# Prosty przykład menu
-$title = "Moje własne narzędzie"
-$message = "Co chcesz zrobić?"
+$ProgressPreference = 'SilentlyContinue'
 
-# Definiuj opcje, & wskazuje klawisz skrótu
-$options = [System.Management.Automation.Host.ChoiceDescription[]]@(
-    New-Object System.Management.Automation.Host.ChoiceDescription "&Opcja A", "Opis opcji A"
-    New-Object System.Management.Automation.Host.ChoiceDescription "&Opcja B", "Opis opcji B"
-    New-Object System.Management.Automation.Host.ChoiceDescription "&Wyjście", "Zakończ skrypt"
-)
+$url = "https://raw.githubusercontent.com/Dawidek63144/my-menu/refs/heads/main/pliki/test.txt"
+$sciezkaZapisu = "$env:USERPROFILE\Desktop\test.txt"
 
-# Wyświetl menu i pobierz wybór użytkownika (0 to domyślny indeks)
-$result = $host.UI.PromptForChoice($title, $message, $options, 0)
-
-# Wykonaj odpowiednią akcję na podstawie wyboru
-switch ($result) {
-    0 { Write-Host "Wybrałeś opcję A" -ForegroundColor Green }
-    1 { Write-Host "Wybrałeś opcję B" -ForegroundColor Green }
-    2 { Write-Host "Do widzenia!"; exit }
+try {
+    Invoke-WebRequest -Uri $url -OutFile $sciezkaZapisu
+    Write-Host "Pobrano pomyslnie do: $sciezkaZapisu" -ForegroundColor Green
+}
+catch {
+    Write-Host "Blad pobierania: $($_.Exception.Message)" -ForegroundColor Red
 }
